@@ -657,7 +657,9 @@ export const useStore = create((set, get) => {
     if (hadMedia || mediaStoreInUse()) {
       const since = Date.now()
       Promise.resolve(wiped).then(() => readStashes())
-        .then(all => mediaStore.retainOnly(new Set(Object.values(all).flatMap(e => [...referencedHashes(e?.state)])), { keepPutAfter: since }))
+        // Strictly after `since`: retainOnly keeps putAt >= keepPutAfter, and a file put just
+        // before this sign-out can share the same millisecond and must still go with the copy.
+        .then(all => mediaStore.retainOnly(new Set(Object.values(all).flatMap(e => [...referencedHashes(e?.state)])), { keepPutAfter: since + 1 }))
         .catch(() => {})
     }
     return wiped
