@@ -41,7 +41,11 @@
     "vitest": "^5.0.5"
   },
   "overrides": {
-    "tar": "^7.5.22",
+    "tar": "^8.2.0",
+    "ws": "^8.23.4",
+    "node-html-parser": "9.0.23",
+    "htmlparser2": "12.0.0",
+    "semver": "^7.8.6",
     "sharp": "^0.35.5",
     "@trapezedev/project": "^7.1.11",
     "xcode": "^4.0.0",
